@@ -120,12 +120,12 @@ export default async function handler(req: IncomingMessage & { body?: ReadPayloa
   const groqKey = process.env.GROQ_API_KEY?.trim();
   const openRouterKey = process.env.OPENROUTER_API_KEY?.trim();
 
-  if (!geminiKey && !groqKey && !openRouterKey) {
+    if (!geminiKey && !groqKey && !openRouterKey) {
     res.statusCode = 503;
     res.end(
       JSON.stringify({
-        code: 'NO_SERVER_KEY',
-        error: 'Server chưa cấu hình GEMINI_API_KEY hoặc GROQ_API_KEY.',
+        code: 'UNAVAILABLE',
+        error: 'Reader hiện đang bận, vui lòng thử lại sau.',
       })
     );
     return;
@@ -139,7 +139,7 @@ export default async function handler(req: IncomingMessage & { body?: ReadPayloa
     res.end(
       JSON.stringify({
         code: 'RATE_LIMITED',
-        error: `Bạn đã dùng hết ${dailyLimit} lượt luận AI miễn phí hôm nay. Quay lại vào ngày mai hoặc bấm "Cài AI" để dùng API Key riêng.`,
+        error: `Hôm nay bạn đã dùng hết ${dailyLimit} lượt luận trực tiếp cùng Reader. Quay lại vào ngày mai nhé!`,
         remaining: 0,
       })
     );
@@ -187,7 +187,7 @@ export default async function handler(req: IncomingMessage & { body?: ReadPayloa
         try {
           const reply = await callGemini(geminiKey, model, safeSystem, safeMessages);
           res.statusCode = 200;
-          res.end(JSON.stringify({ reply, providerUsed: `Gemini (${model})`, remaining: quota.remaining }));
+          res.end(JSON.stringify({ reply, remaining: quota.remaining }));
           return;
         } catch (e) {
           errors.push(`${model}: ${e instanceof Error ? e.message : String(e)}`);

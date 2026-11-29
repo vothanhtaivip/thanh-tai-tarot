@@ -31,14 +31,9 @@ import {
   shuffleDeck,
   synthesizeReading,
 } from '../engines/tarotEngine';
-import { type AIConfig, buildTarotReaderPrompt } from '../engines/aiReader';
+import { buildTarotReaderPrompt } from '../engines/aiReader';
 import { answerLocalTarotFollowUp, generateLocalTarotReading } from '../engines/localSmartReader';
 import { AIReaderPanel } from './AIReaderPanel';
-
-interface TarotStudioProps {
-  aiConfig: AIConfig;
-  onOpenAISettings: () => void;
-}
 
 const QUICK_QUESTIONS: Record<TarotContext, string[]> = {
   general: [
@@ -74,7 +69,7 @@ function loadHistory(): SavedTarotReading[] {
   }
 }
 
-export const TarotStudio: React.FC<TarotStudioProps> = ({ aiConfig, onOpenAISettings }) => {
+export const TarotStudio: React.FC = () => {
   const [context, setContext] = useState<TarotContext>('general');
   const [tone, setTone] = useState<ToneMode>('realistic');
   const [question, setQuestion] = useState('');
@@ -830,14 +825,12 @@ export const TarotStudio: React.FC<TarotStudioProps> = ({ aiConfig, onOpenAISett
                 </div>
               </div>
 
-              {/* Direct AI Reader Panel */}
+              {/* Direct Reader Panel */}
               {aiPrompts && (
                 <AIReaderPanel
                   key={`${drawnCards.map((d) => d.card.id + (d.isReversed ? 'r' : 'u')).join('-')}-${question}`}
-                  aiConfig={aiConfig}
-                  onOpenSettings={onOpenAISettings}
-                  title="Trợ Lý Luận Trực Tiếp Vào Câu Hỏi (Chạy Offline 0 API hoặc AI thật)"
-                  subtitle="Đọc mạch liên kết tất cả lá bài bạn vừa rút để trả lời thẳng câu hỏi + hỗ trợ chat hỏi xoáy thêm ngay bên dưới"
+                  title="Reader — Luận trực tiếp vào câu hỏi của bạn"
+                  subtitle="Đọc mạch liên kết các lá bài bạn vừa rút, trả lời thẳng vào vấn đề và hỗ trợ hỏi xoáy thêm bên dưới"
                   systemPrompt={aiPrompts.system}
                   initialUserPrompt={aiPrompts.user}
                   onLocalGenerate={() =>

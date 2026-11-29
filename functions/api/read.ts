@@ -40,7 +40,7 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
 
   if (!geminiKey && !groqKey && !openRouterKey) {
     return new Response(
-      JSON.stringify({ code: 'NO_SERVER_KEY', error: 'Server chưa cấu hình GEMINI_API_KEY.' }),
+      JSON.stringify({ code: 'UNAVAILABLE', error: 'Reader hiện đang bận, vui lòng thử lại sau.' }),
       { status: 503, headers }
     );
   }
@@ -52,7 +52,7 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
     return new Response(
       JSON.stringify({
         code: 'RATE_LIMITED',
-        error: `Bạn đã dùng hết ${limit} lượt luận AI miễn phí hôm nay.`,
+        error: `Hôm nay bạn đã dùng hết ${limit} lượt luận trực tiếp cùng Reader. Quay lại vào ngày mai nhé!`,
         remaining: 0,
       }),
       { status: 429, headers }

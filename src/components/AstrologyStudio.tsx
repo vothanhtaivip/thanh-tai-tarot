@@ -20,14 +20,9 @@ import {
   type HouseSystem,
 } from '../engines/astrologyEngine';
 import { NatalChartWheel } from './NatalChartWheel';
-import { type AIConfig, buildAstrologyReaderPrompt } from '../engines/aiReader';
+import { buildAstrologyReaderPrompt } from '../engines/aiReader';
 import { generateLocalAstrologyReading } from '../engines/localSmartReader';
 import { AIReaderPanel } from './AIReaderPanel';
-
-interface AstrologyStudioProps {
-  aiConfig: AIConfig;
-  onOpenAISettings: () => void;
-}
 
 const ASTRO_QUICK_QUESTIONS = [
   'Tôi hợp hướng sự nghiệp / cách kiếm tiền nào nhất và cần tránh bẫy gì?',
@@ -61,7 +56,7 @@ const DEFAULT_BIRTH: BirthInput = {
   houseSystem: 'placidus',
 };
 
-export const AstrologyStudio: React.FC<AstrologyStudioProps> = ({ aiConfig, onOpenAISettings }) => {
+export const AstrologyStudio: React.FC = () => {
   const [form, setForm] = useState<BirthInput>(DEFAULT_BIRTH);
   const [astroQuestion, setAstroQuestion] = useState('');
   const [citySearch, setCitySearch] = useState('');
@@ -443,9 +438,7 @@ export const AstrologyStudio: React.FC<AstrologyStudioProps> = ({ aiConfig, onOp
                 </div>
                 <AIReaderPanel
                   key={`${chart.input.dateStr}-${chart.input.timeStr}-${chart.input.cityLabel}-${astroQuestion}`}
-                  aiConfig={aiConfig}
-                  onOpenSettings={onOpenAISettings}
-                  title="Trợ Lý Chiêm Tinh — Luận trực tiếp từ Bản Đồ Sao (Chạy Offline 0 API)"
+                  title="Reader — Luận trực tiếp từ Bản Đồ Sao của bạn"
                   subtitle="Đọc đủ 12 hành tinh, AC/MC, Vượng/Hãm, Góc chiếu chặt nhất & Quá cảnh hôm nay để trả lời thẳng câu hỏi của bạn"
                   systemPrompt={astroAIPrompts.system}
                   initialUserPrompt={astroAIPrompts.user}
@@ -463,7 +456,7 @@ export const AstrologyStudio: React.FC<AstrologyStudioProps> = ({ aiConfig, onOp
                       transits,
                     })
                   }
-                  followUpPlaceholder="Hỏi xoáy thêm về sự nghiệp, tình cảm, tiền bạc, thời vận trên bản đồ sao này..."
+                  followUpPlaceholder="Hỏi xoáy thêm Reader về sự nghiệp, tình cảm, tiền bạc, thời vận..."
                 />
               </div>
 
