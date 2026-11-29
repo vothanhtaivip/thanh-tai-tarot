@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #08090d;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(196, 154, 78, 0.08), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 85% 20%, rgba(99, 102, 241, 0.06), transparent 55%),
+      radial-gradient(ellipse 50% 40% at 15% 80%, rgba(159, 89, 130, 0.05), transparent 55%);
+    min-height: 100vh;
+    color: #ece7dc;
+  }
+}
+
+.font-serif-display {
+  font-family: var(--font-serif);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* 3D Tarot Card Flip */
+.perspective-1000 {
+  perspective: 1100px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0f17;
+}
+::-webkit-scrollbar-thumb {
+  background: #282c3d;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c8a258;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4s ease-in-out infinite;
+}
+
+@keyframes shuffleJitter {
+  0% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(-14px) rotate(-4deg); }
+  50% { transform: translateX(14px) rotate(4deg); }
+  75% { transform: translateX(-8px) rotate(-2deg); }
+  100% { transform: translateX(0) rotate(0deg); }
+}
+
+.animate-shuffle {
+  animation: shuffleJitter 0.42s ease-in-out infinite;
+}
