@@ -254,7 +254,7 @@ export function synthesizeTeaReading(params: {
     ? `Xoay quanh nhà chủ đề ${house.nameVi} (${house.nameEn}): `
     : '';
 
-  const directVerdict = `${subjectPrefix}Trải bài Trà Lá chốt hướng **${verdictBadge}** (${
+  const directVerdict = `${subjectPrefix}Trải bài Trà Lá chốt hướng ${verdictBadge} (${
     score > 0 ? `+${score}` : score
   }/100). ${
     firstPositive ? `Điểm sáng rõ nhất nằm ở ${firstPositive.nameVi} (${firstPositive.shortOracle.toLowerCase()}). ` : ''
