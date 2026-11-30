@@ -1,8 +1,8 @@
 import React from 'react';
-import { Compass, Globe, Orbit, ShieldCheck, Sparkles, Target } from 'lucide-react';
+import { Coffee, Compass, Globe, Orbit, ShieldCheck, Sparkles, Target } from 'lucide-react';
 
 interface AboutAdminProps {
-  onNavigate: (tab: 'tarot' | 'astrology' | 'library') => void;
+  onNavigate: (tab: 'tarot' | 'tealeaf' | 'astrology' | 'library') => void;
 }
 
 export const AboutAdmin: React.FC<AboutAdminProps> = ({ onNavigate }) => {
@@ -56,6 +56,13 @@ export const AboutAdmin: React.FC<AboutAdminProps> = ({ onNavigate }) => {
               >
                 <Sparkles className="w-4 h-4" />
                 Trải Bài Tarot ngay
+              </button>
+              <button
+                onClick={() => onNavigate('tealeaf')}
+                className="inline-flex items-center gap-2 rounded-xl border border-[#32384e] bg-[#151927] px-4 py-2.5 text-xs sm:text-sm font-medium text-[#e2e8f0] hover:border-[#c8a258]/60 hover:text-[#f7e7c4] transition cursor-pointer"
+              >
+                <Coffee className="w-4 h-4 text-[#c8a258]" />
+                Xem Trà Lá
               </button>
               <button
                 onClick={() => onNavigate('astrology')}
